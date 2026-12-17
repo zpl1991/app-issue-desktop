@@ -1,7 +1,7 @@
 {
   "name": "shipdesk-desktop",
   "productName": "发版台",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "发版台 — 本地多商店应用发布工作台",
   "author": "ShipDesk",
   "private": true,
