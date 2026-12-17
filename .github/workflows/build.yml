@@ -52,15 +52,15 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           cd dist
-          ditto -c -k --keepParent "发版台-darwin-x64/发版台.app" "发版台-mac-x64.zip"
-          ditto -c -k --keepParent "发版台-darwin-arm64/发版台.app" "发版台-mac-arm64.zip"
+          ditto -c -k --keepParent "发版台-darwin-x64/发版台.app" "shipdesk-mac-x64.zip"
+          ditto -c -k --keepParent "发版台-darwin-arm64/发版台.app" "shipdesk-mac-arm64.zip"
 
       - name: Zip Windows apps
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          Compress-Archive -Path "dist/发版台-win32-x64" -DestinationPath "dist/发版台-win-x64.zip" -Force
-          Compress-Archive -Path "dist/发版台-win32-arm64" -DestinationPath "dist/发版台-win-arm64.zip" -Force
+          Compress-Archive -Path "dist/发版台-win32-x64" -DestinationPath "dist/shipdesk-win-x64.zip" -Force
+          Compress-Archive -Path "dist/发版台-win32-arm64" -DestinationPath "dist/shipdesk-win-arm64.zip" -Force
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
