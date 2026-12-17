@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>发版台助手</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="head">
+  <span class="mark"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M84 12 L12 38 L44 53 L59 86 Z"/></svg></span>
+  <div class="t">发版台助手 <small id="ver"></small></div>
+</div>
+<div class="sec">
+  <div class="sec-t">本机桌面端连接</div>
+  <div id="conn" class="conn"></div>
+</div>
+<div class="sec">
+  <div class="sec-t">当前页面</div>
+  <div id="here" class="here"></div>
+</div>
+<div class="sec">
+  <div class="sec-t">前往商店后台</div>
+  <div id="stores" class="chips"></div>
+</div>
+<div class="foot">
+  <span>仅连接本机发版台 (127.0.0.1:43728)</span>
+</div>
+<script src="../recipes.js"></script>
+<script src="../shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'" />
+  <title>发版台 — ShipDesk</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./desktop.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <div class="app-window" id="appWindow">
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="tl tl-close"></span>
+            <span class="tl tl-min"></span>
+            <span class="tl tl-max"></span>
+          </div>
+          <div class="window-breadcrumb" id="windowBreadcrumb">发版台 · 发布新版本</div>
+        </div>
+
+        <button class="cmd-trigger" id="cmdTrigger" type="button" title="快速搜索与命令">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>搜索应用、发布记录、商店账号或命令…</span>
+          <kbd id="cmdKeyHint">⌘K</kbd>
+        </button>
+
+        <div class="titlebar-right">
+          <button class="tb-pill is-idle" id="queueIndicator" type="button" title="查看分发队列">
+            <span class="status-dot"></span>
+            <span id="queueIndicatorText">引擎就绪</span>
+          </button>
+
+          <div class="popover-anchor">
+            <button class="tb-icon-btn" id="notifBtn" type="button" title="通知中心" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="badge-count hidden" id="notifBadge">0</span>
+            </button>
+            <div class="notif-panel hidden" id="notifPanel" role="dialog" aria-label="通知中心">
+              <div class="notif-head">
+                <span class="notif-title">通知中心</span>
+                <button class="text-btn" id="markAllReadBtn" type="button">全部已读</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <button class="tb-icon-btn" id="themeToggleBtn" type="button" title="切换浅色 / 深色主题">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-shell">
+        <aside class="sidebar">
+          <div class="brand-block">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 100 100" fill="currentColor"><path d="M84 12 L12 38 L44 53 L59 86 Z"/></svg>
+            </div>
+            <div class="brand-meta">
+              <div class="brand-name">发版台</div>
+              <div class="brand-ver" id="brandVer">ShipDesk</div>
+            </div>
+          </div>
+
+          <nav class="side-nav" id="sideNav" aria-label="主导航">
+            <button class="nav-item active" data-route="publish" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+              <span>发布</span>
+            </button>
+            <button class="nav-item" data-route="history" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>发布记录</span>
+              <span class="nav-badge hidden" id="navRunningBadge">0</span>
+            </button>
+            <button class="nav-item" data-route="apps" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <span>应用</span>
+            </button>
+            <button class="nav-item" data-route="credentials" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+              <span>商店账号</span>
+              <span class="nav-warn-dot hidden" id="navCredWarnDot" title="有待验证的商店账号"></span>
+            </button>
+
+            <div class="nav-divider"></div>
+
+            <button class="nav-item" data-route="settings" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>本地设置</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="vault-card" id="vaultStatusCard">
+              <div class="vault-row">
+                <span class="vault-dot"></span>
+                <span class="vault-title" id="vaultTitle">本地密钥库已加密保护</span>
+              </div>
+              <div class="vault-sub" id="vaultSub">系统钥匙串 · 凭证不落盘</div>
+              <div class="vault-meta">
+                <span>直连模式</span>
+                <span>·</span>
+                <span id="sidebarCredCount">0 个凭证</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="main-canvas" id="mainCanvas"></main>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="drawerBackdrop">
+    <aside class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-label="详情抽屉"></aside>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="cmd-backdrop hidden" id="cmdBackdrop">
+    <div class="cmd-box" role="dialog" aria-modal="true" aria-label="快速命令">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdInput" placeholder="输入页面名称、应用包名、商店账号或快捷操作…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

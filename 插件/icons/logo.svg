@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#122019"/>
+      <stop offset="1" stop-color="#0B1410"/>
+    </linearGradient>
+    <linearGradient id="wingA" x1="14" y1="38" x2="84" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3DF3B0"/>
+      <stop offset="1" stop-color="#18E299"/>
+    </linearGradient>
+    <linearGradient id="wingB" x1="80" y1="18" x2="52" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14D091"/>
+      <stop offset="1" stop-color="#0DAA79"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#bg)"/>
+  <rect x="2.75" y="2.75" width="94.5" height="94.5" rx="23.25" fill="none" stroke="#18E299" stroke-opacity=".28" stroke-width="1.5"/>
+  <path d="M84 12 L12 38 L44 53 Z" fill="url(#wingA)"/>
+  <path d="M84 12 L44 53 L59 86 Z" fill="url(#wingB)"/>
+  <path d="M84 12 L44 53" stroke="#0B1410" stroke-opacity=".22" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

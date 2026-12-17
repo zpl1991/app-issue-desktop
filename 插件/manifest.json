@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "发版台助手",
+  "short_name": "发版台助手",
+  "version": "0.6.0",
+  "description": "在华为、小米、OPPO、vivo、荣耀、应用宝开发者后台一键获取 API 密钥，经本机发版台（ShipDesk）桌面端确认后加密保存并验证。",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "发版台助手",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://developer.huawei.com/*",
+    "https://dev.mi.com/*",
+    "https://dev.xiaomi.com/*",
+    "https://open.oppomobile.com/*",
+    "https://dev.vivo.com.cn/*",
+    "https://developer.honor.com/*",
+    "https://developer.hihonor.com/*",
+    "https://open.qq.com/*",
+    "https://*.open.qq.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:43728;"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://developer.huawei.com/*",
+        "https://dev.mi.com/*",
+        "https://dev.xiaomi.com/*",
+        "https://open.oppomobile.com/*",
+        "https://dev.vivo.com.cn/*",
+        "https://developer.honor.com/*",
+        "https://developer.hihonor.com/*",
+        "https://open.qq.com/*",
+        "https://*.open.qq.com/*"
+      ],
+      "js": [
+        "src/content/sniff-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://developer.huawei.com/*",
+        "https://dev.mi.com/*",
+        "https://dev.xiaomi.com/*",
+        "https://open.oppomobile.com/*",
+        "https://dev.vivo.com.cn/*",
+        "https://developer.honor.com/*",
+        "https://developer.hihonor.com/*",
+        "https://open.qq.com/*",
+        "https://*.open.qq.com/*"
+      ],
+      "js": [
+        "src/recipes.js",
+        "src/shared.js",
+        "src/content/panel-style.js",
+        "src/content/console.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "shipdesk-desktop",
+  "productName": "发版台",
+  "version": "1.0.0",
+  "description": "发版台 — 本地多商店应用发布工作台",
+  "author": "ShipDesk",
+  "private": true,
+  "main": "main/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "package:mac": "electron-packager . \"发版台\" --platform=darwin --arch=x64,arm64 --out=dist --overwrite --asar --icon=resources/icon.icns --extra-resource=resources/bin --extra-resource=\"../插件\" --ignore=\"^/(dist|test|scripts|resources/bin)(/|$)\"",
+    "package:win": "electron-packager . \"发版台\" --platform=win32 --arch=x64,arm64 --out=dist --overwrite --asar --icon=resources/icon.ico --extra-resource=resources/bin --extra-resource=\"../插件\" --ignore=\"^/(dist|test|scripts|resources/bin)(/|$)\""
+  },
+  "dependencies": {
+    "app-info-parser": "1.1.6",
+    "bplist-parser": "0.3.2",
+    "plist": "3.1.0",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.6.1"
+  }
+}
